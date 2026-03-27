@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inmuebles Sintra/Cascais 2026 - Edición iPhone</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <style>
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        #map { height: 100vh; width: 100%; }
+        .popup-card { text-align: center; min-width: 200px; padding: 5px; }
+        .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px; color: white; display: inline-block; margin-bottom: 8px; }
+        .venta { background-color: #007AFF; } /* Azul Apple */
+        .alquiler { background-color: #34C759; } /* Verde Apple */
+        .hotel { background-color: #AF52DE; } /* Púrpura Inversión */
+        
+        .btn-apple-maps {
+            display: block;
+            margin-top: 12px;
+            padding: 12px;
+            background-color: #000;
+            color: #fff !important;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-link { color: #007AFF; text-decoration: none; font-size: 12px; display: block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    // Inicializar mapa centrado en la región de Sintra
+    var map = L.map('map').setView([38.775, -9.35], 12);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Iconos estilo iOS
+    const createIcon = (color) => new L.Icon({
+        iconUrl: `https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-${color}.png`,
+        shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+        iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
+    });
+
+    const iconBlue = createIcon('blue');
+    const iconGreen = createIcon('green');
+    const iconViolet = createIcon('violet');
+
+    // Listado de Propiedades Actualizado Marzo 2026
+    var propiedades = [
+        // VENTAS JAMES EDITION / LUXURY
+        { n: "Timeless Elegance Sintra", cat: "venta", lat: 38.7915, lng: -9.3950, url: "https://www.jamesedition.com/real_estate/sintra-portugal/15990633", ic: iconBlue },
+        { n: "Residential Agualva E Mira", cat: "venta", lat: 38.7690, lng: -9.2980, url: "https://www.jamesedition.com/real_estate/sintra-portugal/17250204", ic: iconBlue },
+        { n: "House T5 Sintra", cat: "venta", lat: 38.8020, lng: -9.3810, url: "https://www.jamesedition.com/real_estate/sintra-portugal/17458344", ic: iconBlue },
+        { n: "Villa Beloura (Golf)", cat: "venta", lat: 38.7560, lng: -9.3840, url: "https://www.jamesedition.com/real_estate/sintra-portugal/16874603", ic: iconBlue },
+        { n: "Sintra Villa in Belas", cat: "venta", lat: 38.8080, lng: -9.2710, url: "https://www.jamesedition.com/real_estate/sintra-portugal/17073107", ic: iconBlue },
+        { n: "Villa S. Pedro de Sintra", cat: "venta", lat: 38.7880, lng: -9.3750, url: "https://www.jamesedition.com/real_estate/sintra-portugal/12526011", ic: iconBlue },
+        { n: "Casa Estoril (Ref: 129479388)", cat: "venta", lat: 38.7050, lng: -9.4230, url: "https://www.luxuryestate.com/es/p129479388", ic: iconBlue },
+
+        // ALQUILERES
+        { n: "Elegant Villa Penha Longa", cat: "alquiler", lat: 38.7620, lng: -9.3970, url: "https://www.jamesedition.com/real_estate/sintra-portugal/14847748", ic: iconGreen },
+        { n: "Luxury Home Sintra (Alquiler)", cat: "alquiler", lat: 38.7880, lng: -9.4100, url: "https://www.luxuryestate.com/es/p130947633", ic: iconGreen },
+        { n: "Luxury Home Lisbon", cat: "alquiler", lat: 38.7160, lng: -9.1450, url: "https://www.luxuryestate.com/es/p130725628", ic: iconGreen },
+
+        // INVERSIÓN
+        { n: "HOTEL BOUTIQUE Sintra", cat: "hotel", lat: 38.7965, lng: -9.3890, url: "https://www.luxuryestate.com/es/p128138120", ic: iconViolet }
+    ];
+
+    propiedades.forEach(function(p) {
+        var marker = L.marker([p.lat, p.lng], {icon: p.ic}).addTo(map);
+        
+        // El enlace 'maps://' abre automáticamente Apple Maps en iPhone
+        var appleMapsUrl = `maps://?q=${encodeURIComponent(p.n)}&ll=${p.lat},${p.lng}`;
+        
+        marker.bindPopup(`
+            <div class="popup-card">
+                <span class="tag ${p.cat}">${p.cat.toUpperCase()}</span><br>
+                <strong>${p.n}</strong><br>
+                <a href="${p.url}" class="btn-link" target="_blank">Abrir ficha web</a>
+                <a href="${appleMapsUrl}" class="btn-apple-maps">📍 IR CON APPLE MAPS</a>
+            </div>
+        `);
+    });
+</script>
+
+</body>
+</html>
